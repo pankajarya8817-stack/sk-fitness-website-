@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK Fitness Admin Panel | Secure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #f0f0f0; padding: 30px; }
+    .container { max-width: 1000px; margin: 0 auto; background: #111; border-radius: 40px; padding: 30px; border: 1px solid #F5B041; }
+    h1 { color: #F5B041; margin-bottom: 30px; text-align: center; }
+    h2 { color: #F5B041; margin: 25px 0 15px; border-bottom: 2px solid #F5B041; display: inline-block; }
+    .section { background: #1a1a1a; border-radius: 30px; padding: 20px; margin-bottom: 30px; }
+    input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 60px; border: none; background: #2a2a2a; color: white; }
+    button { background: #F5B041; color: black; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+    button:hover { opacity: 0.9; transform: scale(1.02); }
+    .delete-btn { background: #e74c3c; color: white; }
+    .image-preview { display: inline-block; margin: 10px; text-align: center; }
+    .image-preview img { width: 100px; height: 100px; object-fit: cover; border-radius: 20px; border: 2px solid #F5B041; }
+    .grid { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; }
+    .login-box { max-width: 400px; margin: 100px auto; background: #111; padding: 40px; border-radius: 40px; text-align: center; }
+    .logout { float: right; background: #555; }
+    .forgot-link { color: #F5B041; cursor: pointer; margin-top: 15px; display: inline-block; text-decoration: underline; }
+    .reset-box { max-width: 450px; margin: 100px auto; background: #111; padding: 30px; border-radius: 40px; display: none; }
+    .message { color: #ff6b6b; margin-top: 10px; }
+    .success { color: #2ecc71; }
+  </style>
+</head>
+<body>
+
+<!-- Login Container -->
+<div id="loginContainer" class="login-box">
+  <h2>Admin Login</h2>
+  <input type="text" id="adminUser" placeholder="Username" autocomplete="off">
+  <input type="password" id="adminPass" placeholder="Password">
+  <button onclick="doLogin()">Login</button>
+  <div><span class="forgot-link" onclick="showForgotPassword()">Forgot Password?</span></div>
+  <p style="margin-top: 15px;">Demo: admin / admin123</p>
+  <div id="loginMessage" class="message"></div>
+</div>
+
+<!-- Forgot Password / Reset Container -->
+<div id="resetContainer" class="reset-box">
+  <h2>Reset Password</h2>
+  <p id="securityQuestionDisplay"></p>
+  <input type="text" id="resetAnswer" placeholder="Your answer">
+  <input type="password" id="newPassword" placeholder="New Password">
+  <button onclick="resetPassword()">Reset Password</button>
+  <button onclick="backToLogin()">Back to Login</button>
+  <div id="resetMessage" class="message"></div>
+</div>
+
+<!-- Admin Panel (hidden until login) -->
+<div id="adminPanel" style="display: none;">
+  <div class="container">
+    <button class="logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    <h1><i class="fas fa-cog"></i> SK Fitness Admin</h1>
+    <p style="margin-bottom: 20px;">All changes saved automatically. Refresh main site to see updates.</p>
+    
+    <!-- Security Settings (Change Password + Security Question) -->
+    <div class="section">
+      <h2>🔐 Security Settings</h2>
+      <div style="margin-bottom: 20px;">
+        <h3>Change Password</h3>
+        <input type="password" id="oldPassword" placeholder="Current Password">
+        <input type="password" id="newPassword1" placeholder="New Password">
+        <input type="password" id="newPassword2" placeholder="Confirm New Password">
+        <button onclick="changePassword()">Update Password</button>
+      </div>
+      <div>
+        <h3>Change Security Question & Answer</h3>
+        <input type="text" id="secQuestion" placeholder="Security Question">
+        <input type="text" id="secAnswer" placeholder="Answer">
+        <button onclick="changeSecurityQA()">Save Security Q&A</button>
+        <p style="font-size: 12px; margin-top: 8px;">(Used for "Forgot Password" recovery)</p>
+      </div>
+      <div id="securityMessage" class="message"></div>
+    </div>
+    
+    <!-- Gallery Manager (direct image upload) -->
+    <div class="section">
+      <h2>📸 Gallery Images (Upload directly)</h2>
+      <div id="galleryList"></div>
+      <div style="margin-top: 15px;">
+        <input type="file" id="galleryUpload" accept="image/*" multiple>
+        <button onclick="uploadGalleryImages()">Upload Selected Images</button>
+      </div>
+    </div>
+    
+    <!-- Trainers Manager with photo upload -->
+    <div class="section">
+      <h2>🏋️ Trainers</h2>
+      <div id="trainersList"></div>
+      <button onclick="addTrainer()">+ Add New Trainer</button>
+    </div>
+    
+    <!-- Plans Manager -->
+    <div class="section">
+      <h2>💎 Membership Plans</h2>
+      <div id="plansList"></div>
+      <button onclick="addPlan()">+ Add Plan</button>
+    </div>
+    
+    <!-- Contact Info -->
+    <div class="section">
+      <h2>📞 Contact Info</h2>
+      <div><label>WhatsApp Number (digits only):</label><input type="text" id="contactWhatsapp"></div>
+      <div><label>Phone (with +):</label><input type="text" id="contactPhone"></div>
+      <div><label>Instagram URL:</label><input type="text" id="contactInsta"></div>
+      <div><label>Google Maps Embed URL:</label><input type="text" id="contactMap"></div>
+      <button onclick="saveContact()">Save Contact</button>
+    </div>
+    
+    <!-- Working Hours -->
+    <div class="section">
+      <h2>⏰ Working Hours</h2>
+      <div><label>Weekdays:</label><input type="text" id="hoursWeek"></div>
+      <div><label>Saturday:</label><input type="text" id="hoursSat"></div>
+      <div><label>Sunday:</label><input type="text" id="hoursSun"></div>
+      <button onclick="saveHours()">Save Hours</button>
+    </div>
+    
+    <!-- Stats -->
+    <div class="section">
+      <h2>📊 Stats Counters</h2>
+      <div><label>Happy Members:</label><input type="number" id="statMembers"></div>
+      <div><label>Expert Trainers:</label><input type="number" id="statTrainers"></div>
+      <div><label>Years of Excellence:</label><input type="number" id="statYears"></div>
+      <button onclick="saveStats()">Save Stats</button>
+    </div>
+    
+    <p style="text-align: center; margin-top: 20px;">✅ Changes are saved to your browser. Open <strong>index.html</strong> to see the live site.</p>
+  </div>
+</div>
+
+<script>
+  // ========== HELPER: LOAD/SAVE AUTH & DATA ==========
+  let gymData = {};
+  
+  // Default auth values (only set if not exists)
+  function initAuth() {
+    if (!localStorage.getItem("admin_auth")) {
+      const defaultAuth = {
+        username: "admin",
+        password: "admin123",  // plain for demo, can be base64 but fine for local
+        securityQuestion: "What is your favorite gym exercise?",
+        securityAnswer: "deadlift"
+      };
+      localStorage.setItem("admin_auth", JSON.stringify(defaultAuth));
+    }
+    if (!localStorage.getItem("sk_gym_admin_data")) {
+      // default gym data
+      const defaultData = {
+        trainers: [{ name: "Rahul Singh", role: "Strength Coach", img: "https://randomuser.me/api/portraits/men/32.jpg" }, { name: "Amit Verma", role: "Fitness Expert", img: "https://randomuser.me/api/portraits/men/45.jpg" }],
+        gallery: [
+          "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400",
+          "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400"
+        ],
+        plans: [
+          { name: "Basic", price: 999, features: ["✔ Full Gym Access", "✔ Cardio Zone", "❌ Personal Trainer", "❌ Diet Plan"], popular: false },
+          { name: "Standard", price: 1499, features: ["✔ Gym Access", "✔ Cardio + Free Weights", "✔ Personal Trainer", "❌ Diet Plan"], popular: true },
+          { name: "Premium", price: 1999, features: ["✔ Everything Access", "✔ 1-on-1 Trainer", "✔ Custom Diet Plan", "✔ Recovery Session"], popular: false }
+        ],
+        contact: { whatsapp: "917223084020", phone: "+917223084020", insta: "https://www.instagram.com/skfitness_gharghoda", mapEmbed: "https://www.google.com/maps?q=Gharghoda+Chhattisgarh+India&output=embed" },
+        workingHours: { weekdays: "Monday - Friday: 6:00 AM – 10:00 PM", saturday: "Saturday: 7:00 AM – 9:00 PM", sunday: "Sunday: 8:00 AM – 2:00 PM (Cardio & Yoga)" },
+        stats: { members: 1250, trainersCount: 12, years: 8 }
+      };
+      localStorage.setItem("sk_gym_admin_data", JSON.stringify(defaultData));
+    }
+  }
+  
+  function getAuth() {
+    return JSON.parse(localStorage.getItem("admin_auth"));
+  }
+  
+  function saveAuth(auth) {
+    localStorage.setItem("admin_auth", JSON.stringify(auth));
+  }
+  
+  function loadData() {
+    const saved = localStorage.getItem("sk_gym_admin_data");
+    if (saved) gymData = JSON.parse(saved);
+    else gymData = {};
+    renderAll();
+  }
+  
+  function saveToLocal() {
+    localStorage.setItem("sk_gym_admin_data", JSON.stringify(gymData));
+  }
+  
+  // ========== LOGIN & FORGOT PASSWORD ==========
+  function doLogin() {
+    let user = document.getElementById("adminUser").value;
+    let pass = document.getElementById("adminPass").value;
+    const auth = getAuth();
+    if (user === auth.username && pass === auth.password) {
+      document.getElementById("loginContainer").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+      loadData();
+      loadSecurityFields();
+    } else {
+      document.getElementById("loginMessage").innerText = "Invalid username or password!";
+    }
+  }
+  
+  function showForgotPassword() {
+    document.getElementById("loginContainer").style.display = "none";
+    document.getElementById("resetContainer").style.display = "block";
+    const auth = getAuth();
+    document.getElementById("securityQuestionDisplay").innerText = auth.securityQuestion;
+    document.getElementById("resetMessage").innerHTML = "";
+  }
+  
+  function backToLogin() {
+    document.getElementById("resetContainer").style.display = "none";
+    document.getElementById("loginContainer").style.display = "block";
+    document.getElementById("adminUser").value = "";
+    document.getElementById("adminPass").value = "";
+    document.getElementById("loginMessage").innerHTML = "";
+  }
+  
+  function resetPassword() {
+    const answer = document.getElementById("resetAnswer").value.trim().toLowerCase();
+    const newPass = document.getElementById("newPassword").value;
+    const auth = getAuth();
+    if (answer === auth.securityAnswer.toLowerCase()) {
+      if (newPass.length < 4) {
+        document.getElementById("resetMessage").innerHTML = "Password must be at least 4 characters.";
+        return;
+      }
+      auth.password = newPass;
+      saveAuth(auth);
+      document.getElementById("resetMessage").innerHTML = "<span class='success'>Password reset successful! Go back to login.</span>";
+      setTimeout(() => backToLogin(), 2000);
+    } else {
+      document.getElementById("resetMessage").innerHTML = "Wrong answer! Password not reset.";
+    }
+  }
+  
+  // ========== SECURITY CHANGE INSIDE PANEL ==========
+  function loadSecurityFields() {
+    const auth = getAuth();
+    document.getElementById("secQuestion").value = auth.securityQuestion || "What is your favorite gym exercise?";
+    document.getElementById("secAnswer").value = "";
+    // don't prefill answer for security
+  }
+  
+  function changePassword() {
+    const old = document.getElementById("oldPassword").value;
+    const new1 = document.getElementById("newPassword1").value;
+    const new2 = document.getElementById("newPassword2").value;
+    const auth = getAuth();
+    if (old !== auth.password) {
+      document.getElementById("securityMessage").innerHTML = "Current password is incorrect.";
+      return;
+    }
+    if (new1 !== new2) {
+      document.getElementById("securityMessage").innerHTML = "New passwords do not match.";
+      return;
+    }
+    if (new1.length < 4) {
+      document.getElementById("securityMessage").innerHTML = "Password must be at least 4 characters.";
+      return;
+    }
+    auth.password = new1;
+    saveAuth(auth);
+    document.getElementById("securityMessage").innerHTML = "<span class='success'>Password changed successfully!</span>";
+    document.getElementById("oldPassword").value = "";
+    document.getElementById("newPassword1").value = "";
+    document.getElementById("newPassword2").value = "";
+  }
+  
+  function changeSecurityQA() {
+    const question = document.getElementById("secQuestion").value.trim();
+    const answer = document.getElementById("secAnswer").value.trim();
+    if (!question || !answer) {
+      document.getElementById("securityMessage").innerHTML = "Both question and answer are required.";
+      return;
+    }
+    const auth = getAuth();
+    auth.securityQuestion = question;
+    auth.securityAnswer = answer.toLowerCase();
+    saveAuth(auth);
+    document.getElementById("securityMessage").innerHTML = "<span class='success'>Security question & answer updated!</span>";
+    document.getElementById("secAnswer").value = "";
+  }
+  
+  function logout() {
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("loginContainer").style.display = "block";
+    document.getElementById("adminUser").value = "";
+    document.getElementById("adminPass").value = "";
+    document.getElementById("loginMessage").innerHTML = "";
+  }
+  
+  // ========== GALLERY, TRAINERS, PLANS ETC. (same as before, with image upload) ==========
+  function renderAll() {
+    renderGallery();
+    renderTrainers();
+    renderPlans();
+    // fill contact fields if exist
+    if (gymData.contact) {
+      document.getElementById("contactWhatsapp").value = gymData.contact.whatsapp || "";
+      document.getElementById("contactPhone").value = gymData.contact.phone || "";
+      document.getElementById("contactInsta").value = gymData.contact.insta || "";
+      document.getElementById("contactMap").value = gymData.contact.mapEmbed || "";
+    }
+    if (gymData.workingHours) {
+      document.getElementById("hoursWeek").value = gymData.workingHours.weekdays || "";
+      document.getElementById("hoursSat").value = gymData.workingHours.saturday || "";
+      document.getElementById("hoursSun").value = gymData.workingHours.sunday || "";
+    }
+    if (gymData.stats) {
+      document.getElementById("statMembers").value = gymData.stats.members || 0;
+      document.getElementById("statTrainers").value = gymData.stats.trainersCount || 0;
+      document.getElementById("statYears").value = gymData.stats.years || 0;
+    }
+  }
+  
+  function renderGallery() {
+    let html = `<div class="grid">`;
+    (gymData.gallery || []).forEach((img, idx) => {
+      html += `<div class="image-preview"><img src="${img}"><br><button class="delete-btn" onclick="deleteGalleryImage(${idx})">Delete</button></div>`;
+    });
+    html += `</div>`;
+    document.getElementById("galleryList").innerHTML = html;
+  }
+  
+  function deleteGalleryImage(idx) {
+    gymData.gallery.splice(idx, 1);
+    saveToLocal();
+    renderGallery();
+  }
+  
+  function uploadGalleryImages() {
+    const files = document.getElementById("galleryUpload").files;
+    if (!files.length) { alert("Select images to upload."); return; }
+    Array.from(files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        gymData.gallery = gymData.gallery || [];
+        gymData.gallery.push(e.target.result);
+        saveToLocal();
+        renderGallery();
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("galleryUpload").value = "";
+  }
+  
+  function renderTrainers() {
+    let html = "";
+    (gymData.trainers || []).forEach((t, idx) => {
+      html += `<div style="border:1px solid #F5B041; border-radius:20px; padding:15px; margin-bottom:15px;">
+        <img src="${t.img}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+        <input type="text" placeholder="Name" id="tname${idx}" value="${t.name}">
+        <input type="text" placeholder="Role" id="trole${idx}" value="${t.role}">
+        <input type="file" id="tphoto${idx}" accept="image/*">
+        <button onclick="updateTrainerPhoto(${idx})">Upload Photo</button>
+        <button onclick="updateTrainerText(${idx})">Save Text</button>
+        <button class="delete-btn" onclick="deleteTrainer(${idx})">Delete Trainer</button>
+      </div>`;
+    });
+    document.getElementById("trainersList").innerHTML = html;
+  }
+  
+  function updateTrainerPhoto(idx) {
+    const fileInput = document.getElementById(`tphoto${idx}`);
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        gymData.trainers[idx].img = e.target.result;
+        saveToLocal();
+        renderTrainers();
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    } else alert("Select an image first.");
+  }
+  
+  function updateTrainerText(idx) {
+    gymData.trainers[idx].name = document.getElementById(`tname${idx}`).value;
+    gymData.trainers[idx].role = document.getElementById(`trole${idx}`).value;
+    saveToLocal();
+    renderTrainers();
+  }
+  
+  function deleteTrainer(idx) {
+    gymData.trainers.splice(idx, 1);
+    saveToLocal();
+    renderTrainers();
+  }
+  
+  function addTrainer() {
+    gymData.trainers = gymData.trainers || [];
+    gymData.trainers.push({ name: "New Trainer", role: "Coach", img: "https://randomuser.me/api/portraits/men/1.jpg" });
+    saveToLocal();
+    renderTrainers();
+  }
+  
+  function renderPlans() {
+    let html = "";
+    (gymData.plans || []).forEach((p, idx) => {
+      html += `<div style="border:1px solid #3498db; border-radius:20px; padding:15px; margin-bottom:15px;">
+        <input placeholder="Plan Name" id="pname${idx}" value="${p.name}">
+        <input placeholder="Price (₹)" id="pprice${idx}" type="number" value="${p.price}">
+        <textarea id="pfeatures${idx}" rows="2" placeholder="Features (one per line)">${p.features.join('\n')}</textarea>
+        <label><input type="checkbox" id="ppop${idx}" ${p.popular ? 'checked' : ''}> Popular Plan</label><br>
+        <button onclick="updatePlan(${idx})">Update Plan</button>
+        <button class="delete-btn" onclick="deletePlan(${idx})">Delete Plan</button>
+      </div>`;
+    });
+    document.getElementById("plansList").innerHTML = html;
+  }
+  
+  function updatePlan(idx) {
+    let features = document.getElementById(`pfeatures${idx}`).value.split('\n').filter(f => f.trim().length > 0);
+    gymData.plans[idx] = {
+      name: document.getElementById(`pname${idx}`).value,
+      price: parseInt(document.getElementById(`pprice${idx}`).value),
+      features: features,
+      popular: document.getElementById(`ppop${idx}`).checked
+    };
+    saveToLocal();
+    renderPlans();
+  }
+  
+  function deletePlan(idx) {
+    gymData.plans.splice(idx, 1);
+    saveToLocal();
+    renderPlans();
+  }
+  
+  function addPlan() {
+    gymData.plans = gymData.plans || [];
+    gymData.plans.push({ name: "New Plan", price: 999, features: ["Gym Access"], popular: false });
+    saveToLocal();
+    renderPlans();
+  }
+  
+  function saveContact() {
+    gymData.contact = {
+      whatsapp: document.getElementById("contactWhatsapp").value.replace(/\D/g,''),
+      phone: document.getElementById("contactPhone").value,
+      insta: document.getElementById("contactInsta").value,
+      mapEmbed: document.getElementById("contactMap").value
+    };
+    saveToLocal();
+    alert("Contact saved!");
+  }
+  function saveHours() {
+    gymData.workingHours = {
+      weekdays: document.getElementById("hoursWeek").value,
+      saturday: document.getElementById("hoursSat").value,
+      sunday: document.getElementById("hoursSun").value
+    };
+    saveToLocal();
+    alert("Hours saved!");
+  }
+  function saveStats() {
+    gymData.stats = {
+      members: parseInt(document.getElementById("statMembers").value),
+      trainersCount: parseInt(document.getElementById("statTrainers").value),
+      years: parseInt(document.getElementById("statYears").value)
+    };
+    saveToLocal();
+    alert("Stats saved!");
+  }
+  
+  // Initialize auth and show login
+  initAuth();
+  document.getElementById("loginContainer").style.display = "block";
+</script>
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK Fitness | Black · Gold · Blue · Red</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      scroll-behavior: smooth;
+    }
+
+    /* Color variables */
+    :root {
+      --gold: #F5B041;
+      --blue: #3498db;
+      --red: #e74c3c;
+      --dark: #0a0a0a;
+      --light-dark: #1a1a1a;
+    }
+
+    /* ========== NAVBAR ========== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: var(--dark);
+      border-bottom: 2px solid var(--gold);
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: 45px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      padding: 5px 0;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--gold);
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 120px 50px 80px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-content h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: var(--gold);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      color: #ddd;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: black;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--blue);
+      color: white;
+      transform: scale(1.02);
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      width: 380px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 3px solid var(--gold);
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 80px 50px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 5px;
+    }
+
+    /* About */
+    .about-content {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .facilities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .facilities div {
+      background: var(--light-dark);
+      padding: 12px;
+      border-radius: 30px;
+      text-align: center;
+      font-weight: 500;
+      border-left: 4px solid var(--gold);
+    }
+
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      border: 3px solid var(--blue);
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      margin: 40px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      background: var(--light-dark);
+      padding: 25px 40px;
+      border-radius: 50px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Gym Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid var(--blue);
+      transition: 0.2s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+      border-color: var(--gold);
+    }
+
+    /* Trainer Section */
+    .trainer-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trainer-card {
+      background: var(--light-dark);
+      border-radius: 30px;
+      padding: 25px;
+      text-align: center;
+      width: 260px;
+      transition: 0.2s;
+      border: 1px solid var(--red);
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+    }
+
+    .trainer-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .trainer-card h3 {
+      font-size: 22px;
+      margin: 10px 0 5px;
+    }
+
+    .trainer-card p {
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    /* Plans */
+    .plans-grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .plan-card {
+      background: var(--light-dark);
+      border-radius: 30px;
+      padding: 30px 25px;
+      width: 280px;
+      text-align: center;
+      transition: 0.2s;
+      border-top: 5px solid var(--blue);
+    }
+
+    .plan-card.popular {
+      border-top-color: var(--gold);
+      transform: scale(1.02);
+      background: #1e1e1e;
+    }
+
+    .plan-card h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .plan-card .price {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 15px 0;
+    }
+
+    .plan-card ul {
+      list-style: none;
+      margin: 20px 0;
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    .plan-card ul li {
+      margin: 12px 0;
+      color: #ccc;
+    }
+
+    /* BMI + AI */
+    .bmi-box {
+      background: var(--light-dark);
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px;
+      border-radius: 40px;
+      text-align: center;
+    }
+
+    .bmi-box input {
+      width: 100%;
+      padding: 12px 18px;
+      margin: 10px 0;
+      border-radius: 50px;
+      border: none;
+      background: #2a2a2a;
+      color: white;
+    }
+
+    .bmi-box .result {
+      margin-top: 20px;
+      background: #000;
+      padding: 12px;
+      border-radius: 30px;
+    }
+
+    /* Working Hours + Quick Form */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    .hours-card, .quick-form {
+      background: var(--light-dark);
+      border-radius: 30px;
+      padding: 30px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hours-card h3, .quick-form h3 {
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hours-list p {
+      margin: 15px 0;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+    }
+
+    .quick-form input, .quick-form select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 40px;
+      border: none;
+      background: #2a2a2a;
+      color: white;
+    }
+
+    /* Contact */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .map {
+      flex: 1;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 350px;
+      border: 0;
+    }
+
+    .contact-form {
+      flex: 1;
+      background: var(--light-dark);
+      padding: 30px;
+      border-radius: 30px;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 40px;
+      border: none;
+      background: #2a2a2a;
+      color: white;
+    }
+
+    .contact-form textarea {
+      border-radius: 20px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      background: #010101;
+      text-align: center;
+      padding: 30px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 24px;
+      margin: 0 12px;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .social-icons a:hover {
+      color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    /* Floating social buttons (right side) */
+    .floating-icons {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .floating-icons a {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      transition: 0.2s;
+    }
+
+    .floating-icons a:hover {
+      transform: scale(1.1);
+    }
+
+    .wa { background: #25D366; }
+    .call { background: #e74c3c; }
+    .insta { background: #E1306C; }
+
+    /* Admin access */
+    .admin-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--gold);
+      color: black;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      font-size: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #navbar {
+        padding: 12px 25px;
+      }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #0a0a0a;
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        display: none;
+        border-left: 2px solid var(--gold);
+        border-bottom: 2px solid var(--gold);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 100px 25px 60px;
+      }
+      .hero-content h1 {
+        font-size: 38px;
+      }
+      section {
+        padding: 50px 25px;
+      }
+      .section-title {
+        font-size: 32px;
+      }
+      .stats {
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header id="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="SK Logo">
+    <span>SK FITNESS</span>
+  </div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#plans">Plans</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1><span>MAKE</span> YOUR BODY <br> FIT & PERFECT</h1>
+    <p>Join SK Fitness Gym in Gharghoda and transform your body with modern equipment and expert trainers.</p>
+    <button class="btn" onclick="joinNow()">Join Now →</button>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&h=500&fit=crop" alt="Gym Hero">
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>SK Fitness</span></h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>SK Fitness is the best gym in Gharghoda with state-of-the-art equipment, certified personal trainers, and a motivating atmosphere. We help you achieve your fitness goals – whether weight loss, muscle gain, or general wellness.</p>
+        <p>Our community is built on discipline, support, and results. Start your transformation today!</p>
+        <div class="facilities">
+          <div>🏋️ Modern Equipment</div>
+          <div>💪 Personal Trainer</div>
+          <div>🔥 Cardio Zone</div>
+          <div>🥗 Diet Support</div>
+        </div>
+        <button class="btn" onclick="joinNow()">Join Now</button>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&h=450&fit=crop" alt="Gym Interior">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Counter -->
+<div class="container">
+  <div class="stats">
+    <div class="stat-item"><div class="stat-number" data-target="1250">0</div><div>Happy Members</div></div>
+    <div class="stat-item"><div class="stat-number" data-target="12">0</div><div>Expert Trainers</div></div>
+    <div class="stat-item"><div class="stat-number" data-target="8">0</div><div>Years of Excellence</div></div>
+  </div>
+</div>
+
+<!-- Gym Gallery -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Gym <span>Gallery</span></h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400" alt="Gym1">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400" alt="Gym2">
+      <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=400" alt="Gym3">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400" alt="Gym4">
+    </div>
+  </div>
+</section>
+
+<!-- Trainer Section -->
+<section id="trainers">
+  <div class="container">
+    <h2 class="section-title">Our <span>Trainers</span></h2>
+    <div class="trainer-grid" id="trainerGrid">
+      <!-- Dynamic trainers from admin panel will go here, but fallback static -->
+    </div>
+  </div>
+</section>
+
+<!-- BMI + AI Planner -->
+<section style="background: #0f0f0f;">
+  <div class="container">
+    <h2 class="section-title">Fitness <span>Calculator & AI Plan</span></h2>
+    <div class="bmi-box">
+      <input type="number" id="height" placeholder="Height (cm)">
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <input type="text" id="goal" placeholder="Goal (weight loss / muscle gain)">
+      <button class="btn" onclick="calcBMI()">Check BMI</button>
+      <button class="btn" onclick="generatePlan()" style="background: var(--blue);">Get AI Plan</button>
+      <div class="result">
+        <p id="bmiResult"></p>
+        <p id="planResult"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Working Hours + Quick Membership -->
+<div class="container">
+  <div class="info-row" style="margin: 50px 0;">
+    <div class="hours-card">
+      <h3><i class="far fa-clock"></i> Working Hours</h3>
+      <div class="hours-list">
+        <p>Monday - Friday: 6:00 AM – 10:00 PM</p>
+        <p>Saturday: 7:00 AM – 9:00 PM</p>
+        <p>Sunday: 8:00 AM – 2:00 PM (Cardio & Yoga)</p>
+        <p>💪 Personal Training: By Appointment</p>
+      </div>
+    </div>
+    <div class="quick-form">
+      <h3>⚡ Quick Membership</h3>
+      <input type="text" id="memName" placeholder="Full Name">
+      <input type="tel" id="memPhone" placeholder="Phone Number">
+      <select id="memPlan">
+        <option value="Basic">Basic - ₹999/mo</option>
+        <option value="Standard">Standard - ₹1499/mo</option>
+        <option value="Premium">Premium - ₹1999/mo</option>
+      </select>
+      <button class="btn" onclick="sendMembership()">Enquire Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Plans Section -->
+<section id="plans">
+  <div class="container">
+    <h2 class="section-title">Membership <span>Plans</span></h2>
+    <div class="plans-grid" id="plansGrid">
+      <!-- Dynamic content from JS, with fallback -->
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Reach <span>Us</span></h2>
+    <div class="contact-row">
+      <div class="map">
+        <iframe src="https://www.google.com/maps?q=Gharghoda+Chhattisgarh+India&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="contact-form">
+        <input type="text" id="contactName" placeholder="Your Name">
+        <input type="tel" id="contactPhone" placeholder="Phone Number">
+        <textarea id="contactMsg" rows="4" placeholder="Your Message"></textarea>
+        <button class="btn" onclick="sendWhatsApp()">Send on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 SK Fitness Gharghoda — Transform today</p>
+  <div class="social-icons">
+    <a href="#" id="footerWa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" id="footerInsta" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="#" id="footerCall"><i class="fas fa-phone-alt"></i></a>
+  </div>
+</footer>
+
+<!-- Floating social icons (right side) -->
+<div class="floating-icons">
+  <a href="#" id="floatWa" class="wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a href="#" id="floatCall" class="call"><i class="fas fa-phone-alt"></i></a>
+  <a href="#" id="floatInsta" class="insta" target="_blank"><i class="fab fa-instagram"></i></a>
+</div>
+
+<div class="admin-btn" onclick="window.open('admin.html', '_blank')">
+  <i class="fas fa-cog"></i>
+</div>
+
+<script>
+  // Default data (admin panel also stores similar structure)
+  let gymData = {
+    trainers: [
+      { name: "Rahul Singh", role: "Strength Coach", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+      { name: "Amit Verma", role: "Fitness Expert", img: "https://randomuser.me/api/portraits/men/45.jpg" }
+    ],
+    plans: [
+      { name: "Basic", price: 999, features: ["✔ Full Gym Access", "✔ Cardio Zone", "❌ Personal Trainer", "❌ Diet Plan"], popular: false },
+      { name: "Standard", price: 1499, features: ["✔ Gym Access", "✔ Cardio + Free Weights", "✔ Personal Trainer", "❌ Diet Plan"], popular: true },
+      { name: "Premium", price: 1999, features: ["✔ Everything", "✔ 1-on-1 Trainer", "✔ Custom Diet Plan", "✔ Recovery Session"], popular: false }
+    ],
+    contact: { whatsapp: "917223084020", phone: "+917223084020", insta: "https://www.instagram.com/_sk_fitness_11/" }
+  };
+
+  function loadAdminData() {
+    const saved = localStorage.getItem("sk_gym_admin_data");
+    if (saved) {
+      const adminData = JSON.parse(saved);
+      if (adminData.trainers) gymData.trainers = adminData.trainers;
+      if (adminData.plans) gymData.plans = adminData.plans;
+      if (adminData.contact) gymData.contact = adminData.contact;
+    }
+    renderTrainers();
+    renderPlans();
+    updateSocialLinks();
+  }
+
+  function renderTrainers() {
+    let html = '';
+    gymData.trainers.forEach(t => {
+      html += `
+        <div class="trainer-card">
+          <img src="${t.img}" alt="${t.name}">
+          <h3>${t.name}</h3>
+          <p>${t.role}</p>
+        </div>
+      `;
+    });
+    document.getElementById("trainerGrid").innerHTML = html;
+  }
+
+  function renderPlans() {
+    let html = '';
+    gymData.plans.forEach(p => {
+      let featuresHtml = '';
+      p.features.forEach(f => { featuresHtml += `<li>${f}</li>`; });
+      html += `
+        <div class="plan-card ${p.popular ? 'popular' : ''}">
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price}</div>
+          <p>/month</p>
+          <ul>${featuresHtml}</ul>
+          <button class="btn" onclick="joinNow()">Join Now</button>
+        </div>
+      `;
+    });
+    document.getElementById("plansGrid").innerHTML = html;
+  }
+
+  function updateSocialLinks() {
+    const waLink = `https://wa.me/${gymData.contact.whatsapp}?text=Hello SK Fitness`;
+    document.getElementById("floatWa").href = waLink;
+    document.getElementById("footerWa").href = waLink;
+    document.getElementById("floatCall").href = `tel:${gymData.contact.phone}`;
+    document.getElementById("footerCall").href = `tel:${gymData.contact.phone}`;
+    document.getElementById("floatInsta").href = gymData.contact.insta;
+    document.getElementById("footerInsta").href = gymData.contact.insta;
+  }
+
+  // Animated counters
+  const counters = document.querySelectorAll('.stat-number');
+  function animateCounters() {
+    counters.forEach(c => {
+      const target = +c.dataset.target;
+      let current = 0;
+      const step = Math.ceil(target / 50);
+      const update = () => {
+        current += step;
+        if (current < target) {
+          c.innerText = current;
+          setTimeout(update, 20);
+        } else {
+          c.innerText = target;
+        }
+      };
+      update();
+    });
+  }
+
+  // Intersection Observer for counters
+  const statsSection = document.querySelector('.stats');
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) animateCounters();
+  }, { threshold: 0.3 });
+  if (statsSection) observer.observe(statsSection);
+
+  // Global functions
+  function joinNow() {
+    window.open(`https://wa.me/${gymData.contact.whatsapp}?text=Hello%20SK%20Fitness%20I%20want%20to%20join!`, "_blank");
+  }
+  function calcBMI() {
+    let h = parseFloat(document.getElementById("height").value);
+    let w = parseFloat(document.getElementById("weight").value);
+    if (!h || !w || h <= 0) {
+      document.getElementById("bmiResult").innerHTML = "⚠️ Enter valid height & weight";
+      return;
+    }
+    let bmi = w / ((h/100)**2);
+    let advice = "";
+    if (bmi < 18.5) advice = "Underweight → focus on nutrition + strength";
+    else if (bmi < 25) advice = "Fit & healthy! Keep up the good work 💪";
+    else advice = "Overweight → start cardio + calorie deficit";
+    document.getElementById("bmiResult").innerHTML = `📊 Your BMI: ${bmi.toFixed(1)} — ${advice}`;
+  }
+  function generatePlan() {
+    let goal = document.getElementById("goal").value.toLowerCase();
+    let plan = "";
+    if (goal.includes("loss")) plan = "🔥 AI Plan: 45min cardio daily + calorie deficit + 10k steps.";
+    else if (goal.includes("gain")) plan = "💪 AI Plan: Compound lifts 4x/week + protein surplus + rest.";
+    else plan = "🤖 Enter 'weight loss' or 'muscle gain' for custom plan.";
+    document.getElementById("planResult").innerHTML = plan;
+  }
+  function sendWhatsApp() {
+    let name = document.getElementById("contactName")?.value.trim();
+    let phone = document.getElementById("contactPhone")?.value.trim();
+    let msg = document.getElementById("contactMsg")?.value.trim();
+    if (!name || !phone) { alert("Please enter your name and phone number."); return; }
+    let text = `Inquiry from ${name}%0APhone: ${phone}%0AMessage: ${msg || "No message"}`;
+    window.open(`https://wa.me/${gymData.contact.whatsapp}?text=${text}`, "_blank");
+  }
+  function sendMembership() {
+    let name = document.getElementById("memName")?.value.trim();
+    let phone = document.getElementById("memPhone")?.value.trim();
+    let plan = document.getElementById("memPlan")?.value;
+    if (!name || !phone) { alert("Enter name and phone number."); return; }
+    let text = `Membership Request%0AName: ${name}%0APhone: ${phone}%0APlan: ${plan}`;
+    window.open(`https://wa.me/${gymData.contact.whatsapp}?text=${text}`, "_blank");
+  }
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+  }
+
+  // Smooth scroll + active nav highlight
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-links a");
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(sec => {
+      const secTop = sec.offsetTop - 100;
+      if (scrollY >= secTop) current = sec.getAttribute("id");
+    });
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("navLinks").classList.remove("show");
+    });
+  });
+
+  loadAdminData();
+</script>
+</body>
+</html>
